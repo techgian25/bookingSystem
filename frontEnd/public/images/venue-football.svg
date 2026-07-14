@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Football turf venue">
+  <rect width="640" height="360" fill="#9bcf58"/>
+  <rect x="40" y="44" width="560" height="272" fill="#35a44a" stroke="#fff" stroke-width="8"/>
+  <path d="M320 44v272M40 180h560" stroke="#fff" stroke-width="5"/>
+  <circle cx="320" cy="180" r="58" fill="none" stroke="#fff" stroke-width="5"/>
+  <rect x="40" y="116" width="80" height="128" fill="none" stroke="#fff" stroke-width="5"/>
+  <rect x="520" y="116" width="80" height="128" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M0 312h640v48H0z" fill="#277f38"/>
+  <circle cx="445" cy="206" r="20" fill="#f8fafc" stroke="#111827" stroke-width="5"/>
+  <path d="M445 186v40M425 206h40" stroke="#111827" stroke-width="4"/>
+</svg>

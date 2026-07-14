@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-label="Outdoor court with players">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0297a8"/>
+      <stop offset="1" stop-color="#20c2d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" fill="url(#sky)"/>
+  <path d="M0 330c130-36 254-43 387-16 157 32 300 34 573-25v231H0z" fill="#b98049"/>
+  <path d="M0 390h960v130H0z" fill="#8c5d3d"/>
+  <path d="M0 382c167-35 341-30 519 15 158 40 292 35 441-15" fill="none" stroke="#d8ad78" stroke-width="10"/>
+  <g stroke="#1f2937" stroke-width="10" stroke-linecap="round">
+    <path d="M56 395V66h306v176"/>
+    <path d="M56 66h318"/>
+    <path d="M358 66v110"/>
+  </g>
+  <rect x="295" y="62" width="102" height="74" fill="none" stroke="#334155" stroke-width="8"/>
+  <path d="M337 136v50" stroke="#e5e7eb" stroke-width="5"/>
+  <circle cx="337" cy="189" r="30" fill="none" stroke="#f97316" stroke-width="8"/>
+  <g>
+    <circle cx="470" cy="254" r="23" fill="#4b2e2e"/>
+    <path d="M470 278l-16 92h42z" fill="#f97316"/>
+    <path d="M457 305c-32-34-34-62-7-86M485 306c40-30 48-62 31-99" stroke="#f6c7a8" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="498" cy="207" r="20" fill="#b45309"/>
+  </g>
+  <g fill="#38bdf8">
+    <circle cx="626" cy="250" r="20" fill="#3b2f2f"/>
+    <path d="M610 275h38l14 98h-66z"/>
+    <path d="M636 284c18-33 25-66 18-101" stroke="#e8b99c" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g fill="#111827" opacity=".9">
+    <rect x="0" y="406" width="960" height="11"/>
+    <rect x="0" y="448" width="960" height="8"/>
+    <rect x="120" y="330" width="7" height="190"/>
+    <rect x="250" y="330" width="7" height="190"/>
+    <rect x="732" y="330" width="7" height="190"/>
+  </g>
+  <g>
+    <circle cx="205" cy="313" r="18" fill="#31221e"/>
+    <path d="M187 334h36l16 86h-65z" fill="#f97316"/>
+    <circle cx="268" cy="306" r="17" fill="#2a221f"/>
+    <path d="M250 326h36l18 94h-70z" fill="#7dd3fc"/>
+    <circle cx="730" cy="309" r="17" fill="#2a221f"/>
+    <path d="M712 329h36l15 91h-64z" fill="#f97316"/>
+    <circle cx="805" cy="298" r="18" fill="#2a221f"/>
+    <path d="M787 320h38l16 100h-70z" fill="#0f766e"/>
+  </g>
+  <g stroke="#facc15" stroke-width="5" opacity=".65">
+    <path d="M650 74v206M721 109v185"/>
+  </g>
+</svg>

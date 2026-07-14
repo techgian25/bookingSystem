@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Outdoor sports field">
+  <rect width="640" height="360" fill="#7ec3ed"/>
+  <path d="M0 164c85-28 164-27 244 0s174 31 268 0c44-14 85-20 128-16v212H0z" fill="#74b84a"/>
+  <path d="M0 240c114-35 221-30 322 15 96 43 190 42 318 3v102H0z" fill="#4e9b37"/>
+  <rect x="92" y="110" width="456" height="178" fill="#2fb35d" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M92 199h456M196 110v178M444 110v178" stroke="#f8fafc" stroke-width="4"/>
+  <circle cx="512" cy="76" r="36" fill="#ffd861"/>
+  <path d="M108 76h318" stroke="#317a3a" stroke-width="14" opacity=".45"/>
+</svg>
