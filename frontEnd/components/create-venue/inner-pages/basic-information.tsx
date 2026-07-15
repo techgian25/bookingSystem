@@ -3,7 +3,7 @@
 import { Camera, X, Info } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FormCard } from "@/components/ui/form-card";
-import { UploadBox } from "./upload-box";
+import { UploadBox } from "../upload-box-component";
 
 type UploadedImage = {
   id: string;

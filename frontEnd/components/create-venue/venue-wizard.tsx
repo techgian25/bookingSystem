@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { wizardSteps } from "@/data/venue-data";
 import { Button } from "@/components/ui/button";
-import { Stepper } from "./stepper";
-import { BasicInformation } from "./basic-information";
-import { SportsPricing } from "./sports-pricing";
-import { AmenitiesSharing } from "./amenities-sharing";
-import { Verification } from "./verification";
-import { TermsConditions } from "./terms-conditions";
-import { Preview } from "./preview";
+import { Stepper } from "./asidebar";
+import { BasicInformation } from "./inner-pages/basic-information";
+import { SportsPricing } from "./inner-pages/sports-pricing";
+import { AmenitiesSharing } from "./inner-pages/amenities-sharing";
+import { Verification } from "./inner-pages/verification";
+import { TermsConditions } from "./inner-pages/terms-conditions";
+import { Preview } from "./inner-pages/preview";
 
 export function VenueWizard({ initialStepId = "basic" }: { initialStepId?: string }) {
   const router = useRouter();

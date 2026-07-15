@@ -16,7 +16,28 @@ export const wizardSteps: WizardStep[] = [
   { id: "preview", label: "Preview", icon: Eye },
 ];
 
-export const sports = ["Badminton", "Cricket", "Football", "Tennis", "Pickleball"];
+export const sports = [
+  {
+    name: "Badminton",
+    courts: ["Court 1", "Court 2", "Court 3"],
+  },
+  {
+    name: "Cricket",
+    courts: ["Pitch 1", "Pitch 2", "Practice Net"],
+  },
+  {
+    name: "Football",
+    courts: ["Ground 1", "Ground 2", "5v5 Turf"],
+  },
+  {
+    name: "Tennis",
+    courts: ["Court A", "Court B", "Court C"],
+  },
+  {
+    name: "Pickleball",
+    courts: ["Court 1", "Court 2", "Court 3"],
+  },
+];
 
 export const badmintonSlots = [
   { id: 1, startTime: "06:00 AM", duration: "1 Hour", price: 1400 },
@@ -26,13 +47,12 @@ export const badmintonSlots = [
 export const amenities = [
   "Parking",
   "WiFi",
-  "Shower", 
+  "Shower",
   "First Aid",
   "Changing Room",
   "Drinking Water",
   "Locker",
   "Cafeteria",
-  
 ];
 
 export const venues = [
@@ -58,3 +78,4 @@ export const venues = [
     image: "/images/venue-football.svg",
   },
 ];
+

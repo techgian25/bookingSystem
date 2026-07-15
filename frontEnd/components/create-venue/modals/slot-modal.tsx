@@ -9,8 +9,8 @@ import {
   parseTimeLabel, 
   generateSlots, 
   formatCurrency 
-} from "./venue-utils";
-import type { Slot, SportConfig } from "./sport-slot-section";
+} from "../venue-discount-component";
+import type { Slot, SportConfig } from "../sport-slot-section";
 
 type SlotModalState =
   | { mode: "add"; sportName: string }
