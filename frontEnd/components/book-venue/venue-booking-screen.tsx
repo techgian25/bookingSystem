@@ -304,20 +304,7 @@ function buildSlotOptions(court: Court, bookingDate: string): SlotOption[] {
   return slots;
 }
 
-function areSlotSelectionsConsecutive(slotIds: string[], availableSlots: SlotOption[]) {
-  if (slotIds.length <= 1) return true;
-
-  const slotIndexes = slotIds
-    .map((slotId) => availableSlots.find((slot) => slot.id === slotId)?.sequence)
-    .filter((value): value is number => value !== undefined)
-    .sort((left, right) => left - right);
-
-  for (let index = 1; index < slotIndexes.length; index += 1) {
-    if (slotIndexes[index] !== slotIndexes[index - 1] + 1) {
-      return false;
-    }
-  }
-
+function areSlotSelectionsAllowed() {
   return true;
 }
 
@@ -589,8 +576,8 @@ export function VenueBookingScreen() {
         ? current.selectedSlotIds.filter((value) => value !== slotId)
         : [...current.selectedSlotIds, slotId];
 
-      if (!areSlotSelectionsConsecutive(nextSelectedSlotIds, availableSlots)) {
-        setSlotMessage("Please select consecutive slots only.");
+      if (!areSlotSelectionsAllowed()) {
+        setSlotMessage("Please select available slots.");
         return current;
       }
 
@@ -776,12 +763,11 @@ export function VenueBookingScreen() {
 
         <section className="mx-auto grid max-w-7xl gap-6 px-6 py-10 lg:grid-cols-[1fr_376px] lg:px-14">
           <div className="min-w-0">
-            <div className="flex flex-col gap-4 border-b border-line pb-5 md:flex-row md:items-center">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center">
               <label className="text-lg font-bold" htmlFor="sport-select">
                 Select Sport
               </label>
               <div className="relative w-full md:w-72">
-                <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink" />
                 <select
                   id="sport-select"
                   className="field h-14 pl-11 font-bold"
@@ -814,7 +800,7 @@ export function VenueBookingScreen() {
                       value={draft.bookingDate}
                       min={todayDate}
                       onChange={onDateChange}
-                      icon={<CalendarDays className="h-4 w-4" />}
+                    // icon={<CalendarDays className="h-4 w-4" />}
                     />
                     <SelectField
                       label="Select Court"
@@ -829,12 +815,12 @@ export function VenueBookingScreen() {
                   </div>
 
                   {isSlotSectionVisible ? (
-                    <div className="mt-8">
+                    <div className="mt-4">
                       <div className="flex items-center justify-between gap-4">
                         <div>
                           <h3 className="text-lg font-bold">Select Slot</h3>
                           <p className="mt-1 text-sm text-muted">
-                            Available slots refresh automatically when sport, date, or court changes.
+                            You can select any available slots, including separate time ranges across the day.
                           </p>
                         </div>
                         {selectedSlotOptions.length > 0 || savedSlotIds.length > 0 ? (
@@ -864,7 +850,7 @@ export function VenueBookingScreen() {
                                 key={slot.id}
                                 type="button"
                                 className={cn(
-                                  "rounded-md border px-4 py-3 text-left text-sm font-medium transition",
+                                  "rounded-md border px-2 py-2 text-left text-sm font-medium transition flex justify-center",
                                   isSelected
                                     ? "border-green-600 bg-green-600 text-white"
                                     : isSaved
@@ -873,9 +859,9 @@ export function VenueBookingScreen() {
                                 )}
                                 onClick={() => onSlotToggle(slot.id)}
                               >
-                                <span className="flex items-center justify-between gap-2">
-                                  <span>{slot.label}</span>
-                                  {isSaved ? <Check className="h-4 w-4 shrink-0" /> : null}
+                                <span className="flex items-center align-middle justify-between gap-2">
+                                  {slot.label}
+                                  {/* {isSaved ? <Check className="h-4 w-4 shrink-0" /> : null} */}
                                 </span>
                               </button>
                             );
@@ -883,7 +869,7 @@ export function VenueBookingScreen() {
                         </div>
                       )}
 
-                      {selectedSlotOptions.length > 0 ? (
+                      {/* {selectedSlotOptions.length > 0 ? (
                         <div className="mt-5 rounded-lg border border-green-100 bg-green-50/60 p-4">
                           <div className="flex items-center justify-between gap-4">
                             <div>
@@ -901,7 +887,7 @@ export function VenueBookingScreen() {
                                 {draftDurationMinutes / 60} hour total
                               </p>
                             </div>
-                          </div>
+                          </div> 
 
                           <div className="mt-4 flex flex-wrap gap-2">
                             {selectedSlotOptions.map((slot) => (
@@ -918,7 +904,7 @@ export function VenueBookingScreen() {
                             ))}
                           </div>
                         </div>
-                      ) : null}
+                      ) : null} */}
 
                       {slotMessage ? (
                         <p className="mt-4 text-sm font-medium text-red-600">{slotMessage}</p>
@@ -943,11 +929,10 @@ export function VenueBookingScreen() {
                       Membership Card Holder? <Info className="h-4 w-4" />
                     </label>
 
-                    <button type="button" className="text-sm font-bold" onClick={onClearDraft}>
-                      Clear
-                    </button>
-
-                    <div className="flex justify-end">
+                    <div className="flex justify-end gap-3">
+                      <button type="button" className="text-sm font-bold" onClick={onClearDraft}>
+                        Clear
+                      </button>
                       <Button type="button" disabled={!canAddToCart} onClick={onAddToCart}>
                         {existingCartItem
                           ? hasDraftChanges
@@ -973,8 +958,8 @@ export function VenueBookingScreen() {
                   The venue may request identity or membership verification before check-in.
                 </p>
                 <p>
-                  Booked slots must follow venue timing rules. Non-consecutive slot combinations are
-                  not allowed in this flow.
+                  Booked slots must follow venue timing rules. You can combine any available slots
+                  in a single booking as long as they are open for the selected court and date.
                 </p>
                 <p>
                   Payments and discounts shown here are based on the current booking configuration
@@ -1192,12 +1177,12 @@ function SportPanel({
   children?: ReactNode;
 }) {
   return (
-    <section className="mt-8 rounded-lg border border-line p-5">
+    <section className="mt-4 rounded-lg border border-line p-5">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold">{title}</h2>
         <ChevronDown className={cn("h-5 w-5 transition", open && "rotate-180")} />
       </div>
-      {open ? <div className="mt-8">{children}</div> : null}
+      {open ? <div className="mt-4">{children}</div> : null}
     </section>
   );
 }
