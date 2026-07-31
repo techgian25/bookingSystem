@@ -38,7 +38,7 @@ export function VenueWizard({ initialStepId = "basic" }: { initialStepId?: strin
       </aside>
 
       <section className="min-w-0 flex-1 px-5 py-10 md:px-12 lg:px-16">
-        <div className="mx-auto max-w-[970px]">
+        <div className="mx-auto max-w-[1280px]">
           <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <h1 className="text-3xl font-bold text-brand-500 md:text-4xl">Add New Venue</h1>

@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AddSlotsModal } from "../modals/slot-modal";
 
 type PriceType = "same" | "split";
 
@@ -577,14 +578,14 @@ export function CourtSlotsSection({
                                             updateExistingDraft(court, slot.id, (current) =>
                                               current.priceType === "same"
                                                 ? {
-                                                    ...current,
-                                                    price: Number(event.target.value) || 0,
-                                                  }
+                                                  ...current,
+                                                  price: Number(event.target.value) || 0,
+                                                }
                                                 : {
-                                                    ...current,
-                                                    weekdayPrice:
-                                                      Number(event.target.value) || 0,
-                                                  },
+                                                  ...current,
+                                                  weekdayPrice:
+                                                    Number(event.target.value) || 0,
+                                                },
                                             )
                                           }
                                         />
@@ -602,14 +603,14 @@ export function CourtSlotsSection({
                                             updateExistingDraft(court, slot.id, (current) =>
                                               current.priceType === "same"
                                                 ? {
-                                                    ...current,
-                                                    price: Number(event.target.value) || 0,
-                                                  }
+                                                  ...current,
+                                                  price: Number(event.target.value) || 0,
+                                                }
                                                 : {
-                                                    ...current,
-                                                    weekendPrice:
-                                                      Number(event.target.value) || 0,
-                                                  },
+                                                  ...current,
+                                                  weekendPrice:
+                                                    Number(event.target.value) || 0,
+                                                },
                                             )
                                           }
                                         />
@@ -717,7 +718,7 @@ export function CourtSlotsSection({
                                   updateNewRow(court, (current) => {
                                     const durationMinutes = Math.max(
                                       parseTimeToMinutes(event.target.value) -
-                                        parseTimeToMinutes(current.startTime),
+                                      parseTimeToMinutes(current.startTime),
                                       30,
                                     );
 
@@ -767,13 +768,13 @@ export function CourtSlotsSection({
                                       updateNewRow(court, (current) =>
                                         current.priceType === "same"
                                           ? {
-                                              ...current,
-                                              price: Number(event.target.value) || 0,
-                                            }
+                                            ...current,
+                                            price: Number(event.target.value) || 0,
+                                          }
                                           : {
-                                              ...current,
-                                              weekdayPrice: Number(event.target.value) || 0,
-                                            },
+                                            ...current,
+                                            weekdayPrice: Number(event.target.value) || 0,
+                                          },
                                       )
                                     }
                                   />
@@ -791,13 +792,13 @@ export function CourtSlotsSection({
                                       updateNewRow(court, (current) =>
                                         current.priceType === "same"
                                           ? {
-                                              ...current,
-                                              price: Number(event.target.value) || 0,
-                                            }
+                                            ...current,
+                                            price: Number(event.target.value) || 0,
+                                          }
                                           : {
-                                              ...current,
-                                              weekendPrice: Number(event.target.value) || 0,
-                                            },
+                                            ...current,
+                                            weekendPrice: Number(event.target.value) || 0,
+                                          },
                                       )
                                     }
                                   />
@@ -861,7 +862,7 @@ export function CourtSlotsSection({
         })}
       </div>
 
-      {modalCourt ? (
+      {/* {modalCourt ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <div className="w-full max-w-3xl rounded-2xl bg-white shadow-2xl">
             <div className="flex items-start justify-between rounded-t-2xl bg-[#e6f6ef] px-6 py-5">
@@ -1070,7 +1071,52 @@ export function CourtSlotsSection({
             </div>
           </div>
         </div>
-      ) : null}
+      ) : null} */}
+
+      <AddSlotsModal
+        open={Boolean(modalCourt)}
+        courtName={modalCourt}
+        draft={modalDraft}
+        totalMinutes={modalSummary.totalMinutes}
+        totalSlots={modalSummary.totalSlots}
+        previewSlots={modalSummary.previewSlots}
+        durationOptions={DURATION_OPTIONS}
+        onClose={closeModal}
+        onSave={saveGeneratedSlots}
+        onStartTimeChange={(value) =>
+          setModalDraft((current) => normalizeDraftWithStart(current, value))
+        }
+        onEndTimeChange={(value) =>
+          setModalDraft((current) => normalizePreviewDraftWithEnd(current, value))
+        }
+        onDurationChange={(value) =>
+          setModalDraft((current) => normalizeDraftWithDuration(current, value))
+        }
+        onPriceTypeChange={(value) =>
+          setModalDraft((current) => ({
+            ...current,
+            priceType: value,
+          }))
+        }
+        onPriceChange={(value) =>
+          setModalDraft((current) => ({
+            ...current,
+            price: value,
+          }))
+        }
+        onWeekdayPriceChange={(value) =>
+          setModalDraft((current) => ({
+            ...current,
+            weekdayPrice: value,
+          }))
+        }
+        onWeekendPriceChange={(value) =>
+          setModalDraft((current) => ({
+            ...current,
+            weekendPrice: value,
+          }))
+        }
+      />
     </>
   );
 }

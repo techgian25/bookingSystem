@@ -90,6 +90,7 @@ export function VenueDetailScreen() {
                 Lorem ipsum dolor sit amet consectetur. Ultrices vestibulum at arcu at faucibus. Urna quam sit magna adipiscing arcu. Bibendum scelerisque eget sit ut imperdiet euismod. Integer dolor augue fusce urna tellus vitae cras adipiscing quis. Posuere lacus sagittis pellentesque suspendisse elementum. Sed sed integer viverra tristique. Quis sed pellentesque malesuada lobortis tincidunt. Feugiat turpis amet ut tincidunt ac id eget lorem amet. In tempora consectetur vulputate lorem ipsum mauris augue.
               </p>
             </section>
+            
           </div>
 
           <aside className="space-y-4">
